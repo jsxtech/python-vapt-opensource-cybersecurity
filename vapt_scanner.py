@@ -4,7 +4,7 @@ VAPT Scanner - Vulnerability Assessment & Penetration Testing Tool
 Educational/Authorized Use Only
 """
 import sys
-from report_writer import write_report
+from report_writer import report_url, write_report
 import socket
 import requests
 import argparse
@@ -2063,7 +2063,7 @@ def main():
         report = {
             'scan_metadata': {
                 'target': args.target,
-                'url': args.url,
+                'url': report_url(args.url),
                 'timestamp': datetime.now().isoformat(),
                 'scan_type': 'full' if args.all else 'selective'
             },
