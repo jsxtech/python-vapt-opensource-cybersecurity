@@ -122,7 +122,7 @@ python vapt_scanner.py -t example.com -u http://example.com -a --confirm-authori
 | `-d, --subdomain` | Enumerate subdomains |
 | `-w, --web` | Run web vulnerability tests |
 | `-a, --all` | Run all tests |
-| `-o, --output` | Write full JSON report to file (captures every executed test) |
+| `-o, --output` | Write a private JSON report. Replaces an existing file on success. Symbolic links are refused. |
 | `--delay` | Seconds to wait between HTTP requests (politeness/rate control) |
 | `--confirm-authorized` | Required acknowledgment that you are authorized to test the target |
 
