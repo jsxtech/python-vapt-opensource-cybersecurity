@@ -102,6 +102,10 @@ python vapt_scanner.py -t example.com -u http://example.com -a --confirm-authori
 ```
 
 **Full scan with JSON report:**
+
+The metadata URL omits credentials, query strings and fragments. URLs without a
+recognizable host are stored as `null`. Paths, target names and test results
+may still contain sensitive information. Review the report before sharing it.
 ```bash
 python vapt_scanner.py -t example.com -u http://example.com -a --confirm-authorized -o report.json
 ```
@@ -122,7 +126,7 @@ python vapt_scanner.py -t example.com -u http://example.com -a --confirm-authori
 | `-d, --subdomain` | Enumerate subdomains |
 | `-w, --web` | Run web vulnerability tests |
 | `-a, --all` | Run all tests |
-| `-o, --output` | Write a private JSON report. Replaces an existing file on success. Symbolic links are refused. |
+| `-o, --output` | Write a private JSON report. Replaces an existing file on success. Use a filename without a trailing slash. Symbolic links are refused. |
 | `--delay` | Seconds to wait between HTTP requests (politeness/rate control) |
 | `--confirm-authorized` | Required acknowledgment that you are authorized to test the target |
 
