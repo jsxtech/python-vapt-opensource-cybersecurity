@@ -3,6 +3,8 @@
 VAPT Scanner - Vulnerability Assessment & Penetration Testing Tool
 Educational/Authorized Use Only
 """
+import sys
+from report_writer import write_report
 import socket
 import requests
 import argparse
@@ -2067,8 +2069,11 @@ def main():
             },
             'results': scanner.results
         }
-        with open(args.output, 'w') as f:
-            json.dump(report, f, indent=2, default=str)
+        try:
+            write_report(args.output, report)
+        except (OSError, TypeError, ValueError) as error:
+            print(f"[!] Cannot save report to {args.output}: {error}", file=sys.stderr)
+            return 1
         print(f"[*] JSON report saved to: {args.output}")
     return 0
 
