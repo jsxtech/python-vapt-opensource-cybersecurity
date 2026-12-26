@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from report_writer import write_report
+from report_writer import report_url, write_report
 
 
 class ReportTests(unittest.TestCase):
@@ -37,3 +37,29 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(OSError):
             write_report(self.path, {})
         self.assertEqual(other.read_text(), "keep")
+
+    def test_directory_syntax_does_not_replace_file(self):
+        self.path.write_text("old")
+        for suffix in ("/", "/."):
+            with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                write_report(str(self.path) + suffix, {})
+            self.assertEqual(self.path.read_text(), "old")
+
+    def test_nonfinite_numbers_preserve_previous_report(self):
+        self.path.write_text("old")
+        for value in (float("nan"), float("inf"), -float("inf")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                write_report(self.path, {"value": value})
+            self.assertEqual(self.path.read_text(), "old")
+            self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+
+
+class ReportUrlTests(unittest.TestCase):
+    def test_strip_sensitive_url_parts(self):
+        url = "https://user:pass@[::1]:8443/path?token=secret#private"
+        self.assertEqual(report_url(url), "https://[::1]:8443/path")
+
+    def test_missing_or_malformed_url(self):
+        for url in (None, "user:pass@host", "http://[bad"):
+            with self.subTest(url=url):
+                self.assertIsNone(report_url(url))
